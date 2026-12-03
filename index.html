@@ -27,6 +27,8 @@
         --chip-on-ink: #02141d;
         --shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(94, 225, 255, 0.06), 0 0 24px rgba(25, 200, 245, 0.08);
         --learned: #2fe07a;
+        --panel-w: min(600px, 94vw);
+        --panel-w-wide: min(920px, 97vw);
       }
       * { box-sizing: border-box; }
       html, body { height: 100%; }
@@ -201,13 +203,14 @@
       .pin.selected .core { transform: rotate(-45deg) scale(1.22); outline: 3px solid #fff; outline-offset: 2px; }
       .detail-panel {
         position: fixed; top: 0; right: 0; bottom: 0; z-index: 45;
-        width: min(440px, 94vw);
+        width: var(--panel-w);
         background: var(--panel-solid); color: var(--ink);
         border-left: 1px solid var(--line);
         box-shadow: -18px 0 42px rgba(0,0,0,0.55), 0 0 24px rgba(25,200,245,0.07);
-        transform: translateX(105%); transition: transform 0.38s ease;
+        transform: translateX(105%); transition: transform 0.38s ease, width 0.38s ease, height 0.38s ease;
         display: flex; flex-direction: column; overflow: hidden;
       }
+      .detail-panel.wide { width: var(--panel-w-wide); }
       .detail-panel.open { transform: translateX(0); }
       .detail-panel .panel-scroll { overflow-y: auto; flex: 1; }
       .detail-panel .video { aspect-ratio: 16 / 9; background: #000; position: relative; flex: none; }
@@ -258,18 +261,29 @@
         border: 1px solid var(--line); background: transparent; color: var(--ink);
         border-radius: 8px; font-weight: 700; font-size: 13px; padding: 7px 12px; cursor: pointer; margin-bottom: 12px;
       }
-      body.detail-open .zoom-ctl { right: calc(min(440px, 94vw) + 12px); }
-      body.detail-open .legend { max-width: calc(100vw - min(440px, 94vw) - 36px); }
+      body.detail-open .zoom-ctl { right: calc(var(--panel-w) + 12px); transition: right 0.38s ease; }
+      body.detail-open.panel-wide .zoom-ctl { right: calc(var(--panel-w-wide) + 12px); }
+      body.detail-open .legend { max-width: calc(100vw - var(--panel-w) - 36px); }
+      body.detail-open.panel-wide .legend { max-width: calc(100vw - var(--panel-w-wide) - 36px); }
+      .detail-panel .panel-head-btns { display: flex; align-items: center; gap: 8px; flex: none; }
+      .detail-panel .expand-btn {
+        height: 40px; border-radius: 99px; border: 1px solid var(--line); cursor: pointer;
+        background: transparent; color: var(--ink); font-size: 13px; font-weight: 900; padding: 0 14px;
+        display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      }
+      .detail-panel .expand-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
       @media (max-width: 860px) {
         .detail-panel {
-          top: auto !important; left: 0; right: 0; bottom: 0; width: auto; height: 62dvh;
+          top: auto !important; left: 0; right: 0; bottom: 0; width: auto; height: 72dvh;
           border-left: 0; border-top: 1px solid var(--line);
-          transform: translateY(105%); transition: transform 0.38s ease;
+          transform: translateY(105%); transition: transform 0.38s ease, height 0.38s ease;
           box-shadow: 0 -18px 42px rgba(0,0,0,0.55);
         }
+        .detail-panel.wide { width: auto; height: 94dvh; }
         .detail-panel.open { transform: translateY(0); }
-        body.detail-open .zoom-ctl { right: 12px; bottom: calc(62dvh + 12px); }
+        body.detail-open .zoom-ctl { right: 12px; bottom: calc(72dvh + 12px); }
+        body.detail-open.panel-wide .zoom-ctl { right: 12px; bottom: calc(94dvh + 12px); }
         body.detail-open .legend { max-width: calc(100vw - 24px); }
       }
       @media (max-width: 640px) {
@@ -349,7 +363,10 @@
     <aside class="detail-panel" id="detailPanel" aria-label="選択した小技の詳細" aria-hidden="true">
       <div class="panel-head">
         <span>LINEUP DETAIL</span>
-        <button type="button" class="close-x" id="panelClose" aria-label="詳細を閉じる">✕</button>
+        <span class="panel-head-btns">
+          <button type="button" class="expand-btn" id="panelExpand" aria-pressed="false" aria-label="動画表示を拡大する">⛶ 大きく</button>
+          <button type="button" class="close-x" id="panelClose" aria-label="詳細を閉じる">✕</button>
+        </span>
       </div>
       <div class="panel-scroll" id="detailContent"></div>
     </aside>
@@ -711,12 +728,32 @@
           });
         }
       }
+      var panelWide = false;
+      var expandBtn = document.getElementById("panelExpand");
+      function setPanelWide(wide) {
+        if (wide === panelWide) return;
+        var oldW = detailPanel.offsetWidth, oldH = detailPanel.offsetHeight;
+        panelWide = wide;
+        detailPanel.classList.toggle("wide", wide);
+        document.body.classList.toggle("panel-wide", wide);
+        expandBtn.setAttribute("aria-pressed", wide ? "true" : "false");
+        expandBtn.innerHTML = wide ? "⛶ もどす" : "⛶ 大きく";
+        expandBtn.setAttribute("aria-label", wide ? "動画表示を通常サイズに戻す" : "動画表示を拡大する");
+        if (panelOpen) {
+          /* 拡大した分だけマップの寄せ位置もずらして、残りスペースの中央を保つ */
+          if (isBottomPanel()) { view.ty -= (detailPanel.offsetHeight - oldH) / 2; }
+          else { view.tx -= (detailPanel.offsetWidth - oldW) / 2; }
+          applyView();
+        }
+      }
+      expandBtn.addEventListener("click", function () { setPanelWide(!panelWide); });
       function closeDetail() {
         if (!panelOpen) return;
         if (isBottomPanel()) { view.ty += detailPanel.offsetHeight / 2; }
         else { view.tx += detailPanel.offsetWidth / 2; }
         applyView();
         panelOpen = false;
+        setPanelWide(false);
         selectedId = null;
         selectedCluster = null;
         document.body.classList.remove("detail-open");
@@ -752,7 +789,7 @@
         var html = "";
         if (l.video) {
           html += '<div class="video"><button type="button" class="video-facade" data-play="' + l.video + '" aria-label="動画を再生する">'
-            + '<img src="https://i.ytimg.com/vi/' + l.video + '/hqdefault.jpg" alt="" />'
+            + '<img src="https://i.ytimg.com/vi/' + l.video + '/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + l.video + '/hqdefault.jpg\'" alt="" />'
             + '<span class="play-badge" aria-hidden="true">▶</span></button></div>';
         } else {
           html += '<div class="no-video"><div>この小技の動画は元記事でも準備中です。<br>立ち位置と狙い方は下のメモで確認できます。<br>'
@@ -848,7 +885,7 @@
         document.getElementById("abilityChips").style.display = current.agent === "sova" ? "contents" : "none";
         hidePreview();
         /* マップ／キャラが変わったら詳細パネルは閉じる（ずれた寄せ位置をリセットしてから再配置） */
-        if (panelOpen) { panelOpen = false; selectedId = null; selectedCluster = null; document.body.classList.remove("detail-open"); detailPanel.classList.remove("open"); detailPanel.setAttribute("aria-hidden", "true"); detailContent.innerHTML = ""; }
+        if (panelOpen) { panelOpen = false; selectedId = null; selectedCluster = null; document.body.classList.remove("detail-open"); detailPanel.classList.remove("open"); detailPanel.setAttribute("aria-hidden", "true"); detailContent.innerHTML = ""; setPanelWide(false); }
         renderPins();
         resetView();
       }
