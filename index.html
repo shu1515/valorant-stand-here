@@ -197,73 +197,89 @@
         border-radius: 8px; font-weight: 900; font-size: 13px; padding: 7px 10px; cursor: pointer;
       }
 
-      /* ---------- cluster popover ---------- */
-      .cluster-pop {
-        position: fixed; z-index: 50; width: 280px; max-width: calc(100vw - 24px);
-        background: var(--panel-solid); border: 1px solid var(--line); border-radius: 12px;
-        box-shadow: var(--shadow); padding: 8px; display: none;
+      /* ---------- detail side panel (replaces modal popup) ---------- */
+      .pin.selected .core { transform: rotate(-45deg) scale(1.22); outline: 3px solid #fff; outline-offset: 2px; }
+      .detail-panel {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 45;
+        width: min(440px, 94vw);
+        background: var(--panel-solid); color: var(--ink);
+        border-left: 1px solid var(--line);
+        box-shadow: -18px 0 42px rgba(0,0,0,0.55), 0 0 24px rgba(25,200,245,0.07);
+        transform: translateX(105%); transition: transform 0.38s ease;
+        display: flex; flex-direction: column; overflow: hidden;
       }
-      .cluster-pop.open { display: block; }
-      .cluster-pop p { margin: 4px 6px 8px; font-size: 12px; font-weight: 700; color: var(--ink-dim); }
-      .cluster-pop button.item {
-        display: flex; width: 100%; text-align: left; gap: 8px; align-items: center;
-        border: 0; background: transparent; color: var(--ink); border-radius: 8px;
-        padding: 9px 8px; cursor: pointer; font-weight: 700; font-size: 13px; line-height: 1.4;
-      }
-      .cluster-pop button.item:hover { background: var(--line); }
-      .cluster-pop .item .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-      .cluster-pop .item .done { margin-left: auto; color: var(--learned); font-weight: 900; flex: none; }
-
-      /* ---------- modal ---------- */
-      .modal-back {
-        position: fixed; inset: 0; z-index: 60; background: rgba(4, 8, 12, 0.66);
-        display: none; align-items: center; justify-content: center; padding: 16px;
-      }
-      .modal-back.open { display: flex; }
-      .modal {
-        background: var(--panel-solid); color: var(--ink); border-radius: 14px; width: 680px;
-        max-width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; box-shadow: var(--shadow);
-      }
-      .modal .video { aspect-ratio: 16 / 9; background: #000; position: relative; }
-      .modal .video iframe { width: 100%; height: 100%; border: 0; display: block; }
-      .modal .video-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
-      .modal .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
-      .modal .play-badge {
+      .detail-panel.open { transform: translateX(0); }
+      .detail-panel .panel-scroll { overflow-y: auto; flex: 1; }
+      .detail-panel .video { aspect-ratio: 16 / 9; background: #000; position: relative; flex: none; }
+      .detail-panel .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+      .detail-panel .video-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+      .detail-panel .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.88; }
+      .detail-panel .play-badge {
         position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
         width: 62px; height: 62px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
         font-size: 22px; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 22px rgba(25, 200, 245, 0.55);
       }
-      .modal .video-note { font-size: 12px; color: var(--ink-dim); }
-      .modal .no-video {
+      .detail-panel .video-note { font-size: 12px; color: var(--ink-dim); }
+      .detail-panel .no-video {
         aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 20px;
-        background: #07141f; color: var(--ink); font-size: 14px; line-height: 1.7;
+        background: #07141f; color: var(--ink); font-size: 14px; line-height: 1.7; flex: none;
       }
-      .modal .no-video a { color: var(--recon); font-weight: 700; }
-      .modal .m-body { padding: 16px 18px 18px; }
-      .modal h2 { margin: 0 0 8px; font-size: 19px; font-weight: 900; line-height: 1.4; }
+      .detail-panel .no-video a { color: var(--recon); font-weight: 700; }
+      .detail-panel .m-body { padding: 16px 18px 22px; }
+      .detail-panel h2 { margin: 0 0 8px; font-size: 19px; font-weight: 900; line-height: 1.4; }
       .spec { margin: 14px 0 0; display: grid; grid-template-columns: 86px 1fr; gap: 7px 12px; font-size: 14px; line-height: 1.65; }
       .spec dt { font-weight: 900; color: var(--ink-dim); font-size: 12.5px; padding-top: 2px; }
       .spec dd { margin: 0; }
-      .modal .m-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-      .modal .m-actions .learn-btn { flex: 1 1 180px; min-height: 2.75rem; font-size: 15px; }
-      .modal .links { margin-top: 12px; font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
-      .modal .links a { color: var(--recon); font-weight: 700; }
-      .modal .close-x {
-        position: sticky; float: right; top: 10px; margin: 10px 10px 0 0; z-index: 2;
-        width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
-        background: rgba(10, 16, 22, 0.72); color: #fff; font-size: 17px; font-weight: 900;
+      .detail-panel .m-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+      .detail-panel .m-actions .learn-btn { flex: 1 1 180px; min-height: 2.75rem; font-size: 15px; }
+      .detail-panel .links { margin-top: 12px; font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+      .detail-panel .links a { color: var(--recon); font-weight: 700; }
+      .detail-panel .panel-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); flex: none;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: 0.08em;
+        font-size: 13px; color: var(--accent);
       }
+      .detail-panel .close-x {
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
+        background: transparent; color: var(--ink); font-size: 17px; font-weight: 900; flex: none;
+      }
+      .detail-panel .cluster-list { padding: 8px 12px 18px; }
+      .detail-panel .cluster-list p { margin: 8px 4px 10px; font-size: 13px; font-weight: 700; color: var(--ink-dim); line-height: 1.6; }
+      .detail-panel button.cluster-item {
+        display: flex; width: 100%; text-align: left; gap: 10px; align-items: center;
+        border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px;
+        padding: 12px; margin-bottom: 8px; cursor: pointer; font-weight: 700; font-size: 14px; line-height: 1.45;
+      }
+      .detail-panel button.cluster-item:hover { background: rgba(94,225,255,0.08); }
+      .detail-panel .cluster-item .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .detail-panel .cluster-item .done { margin-left: auto; color: var(--learned); font-weight: 900; flex: none; }
+      .detail-panel .back-btn {
+        border: 1px solid var(--line); background: transparent; color: var(--ink);
+        border-radius: 8px; font-weight: 700; font-size: 13px; padding: 7px 12px; cursor: pointer; margin-bottom: 12px;
+      }
+      body.detail-open .zoom-ctl { right: calc(min(440px, 94vw) + 12px); }
+      body.detail-open .legend { max-width: calc(100vw - min(440px, 94vw) - 36px); }
 
+      @media (max-width: 860px) {
+        .detail-panel {
+          top: auto !important; left: 0; right: 0; bottom: 0; width: auto; height: 62dvh;
+          border-left: 0; border-top: 1px solid var(--line);
+          transform: translateY(105%); transition: transform 0.38s ease;
+          box-shadow: 0 -18px 42px rgba(0,0,0,0.55);
+        }
+        .detail-panel.open { transform: translateY(0); }
+        body.detail-open .zoom-ctl { right: 12px; bottom: calc(62dvh + 12px); }
+        body.detail-open .legend { max-width: calc(100vw - 24px); }
+      }
       @media (max-width: 640px) {
         .brand h1 { font-size: 15px; }
         .progress .bar { width: 64px; }
         .search { max-width: none; flex-basis: 100%; order: 5; }
         .legend { display: none; }
-        .modal-back { padding: 0; align-items: flex-end; }
-        .modal { border-radius: 14px 14px 0 0; max-height: 92dvh; width: 100%; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .progress .bar i, .pin .core, .rot, .pin { transition: none; }
+        .progress .bar i, .pin .core, .rot, .pin, .detail-panel { transition: none; }
       }
     </style>
   </head>
@@ -329,14 +345,14 @@
     </div>
 
     <div class="preview" id="preview" role="dialog" aria-label="小技プレビュー"></div>
-    <div class="cluster-pop" id="clusterPop"></div>
 
-    <div class="modal-back" id="modalBack">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button type="button" class="close-x" id="modalClose" aria-label="閉じる">✕</button>
-        <div id="modalContent"></div>
+    <aside class="detail-panel" id="detailPanel" aria-label="選択した小技の詳細" aria-hidden="true">
+      <div class="panel-head">
+        <span>LINEUP DETAIL</span>
+        <button type="button" class="close-x" id="panelClose" aria-label="詳細を閉じる">✕</button>
       </div>
-    </div>
+      <div class="panel-scroll" id="detailContent"></div>
+    </aside>
 
     <script>
       "use strict";
@@ -499,9 +515,11 @@
       var world = document.getElementById("world");
       var pinsEl = document.getElementById("pins");
       var preview = document.getElementById("preview");
-      var clusterPop = document.getElementById("clusterPop");
-      var modalBack = document.getElementById("modalBack");
-      var modalContent = document.getElementById("modalContent");
+      var detailPanel = document.getElementById("detailPanel");
+      var detailContent = document.getElementById("detailContent");
+      var panelOpen = false;
+      var selectedId = null;
+      var selectedCluster = null;
       var emptyNote = document.getElementById("emptyNote");
       var rotEl = document.getElementById("rot");
       var rotLabel = document.getElementById("rotLabel");
@@ -580,6 +598,8 @@
           var allLearned = c.items.every(function (l) { return learned[l.id]; });
           btn.dataset.ability = first.ability;
           if (allLearned) btn.classList.add("learned");
+          if (selectedId && c.items.some(function (l) { return l.id === selectedId; })) btn.classList.add("selected");
+          btn.dataset.ids = c.items.map(function (l) { return l.id; }).join(",");
           var label = c.items.length > 1
             ? c.items.map(function (l) { return l.title; }).join(" / ")
             : first.title;
@@ -604,8 +624,8 @@
           btn.addEventListener("click", function (ev) {
             ev.stopPropagation();
             hidePreview();
-            if (c.items.length > 1) openCluster(c, btn);
-            else openModal(first.id);
+            if (c.items.length > 1) openCluster(c);
+            else openDetail(first.id);
           });
           btn.addEventListener("mouseenter", function () {
             if (c.items.length === 1 && window.matchMedia("(hover: hover)").matches) showPreview(first, btn);
@@ -658,7 +678,7 @@
         preview.style.top = y + "px";
         wireLearnButtons(preview);
         preview.querySelector("[data-open]").addEventListener("click", function () {
-          hidePreview(); openModal(l.id);
+          hidePreview(); openDetail(l.id);
         });
       }
       function scheduleHidePreview() {
@@ -670,39 +690,65 @@
       preview.addEventListener("mouseleave", hidePreview);
       function hidePreview() { preview.classList.remove("open"); }
 
-      /* ---------- cluster popover ---------- */
-      function openCluster(c, anchor) {
-        var html = "<p>同じ立ち位置の小技 " + c.items.length + "件</p>";
+      /* ---------- detail side panel ---------- */
+      function isBottomPanel() { return window.innerWidth <= 860; }
+      function syncPanelTop() {
+        if (isBottomPanel()) { detailPanel.style.top = ""; return; }
+        detailPanel.style.top = document.getElementById("topbar").offsetHeight + "px";
+      }
+      function showPanel() {
+        syncPanelTop();
+        if (!panelOpen) {
+          panelOpen = true;
+          document.body.classList.add("detail-open");
+          detailPanel.classList.add("open");
+          detailPanel.setAttribute("aria-hidden", "false");
+          /* マップを左（スマホでは上）へ寄せて、残りのスペース中央に置く */
+          requestAnimationFrame(function () {
+            if (isBottomPanel()) { view.ty -= detailPanel.offsetHeight / 2; }
+            else { view.tx -= detailPanel.offsetWidth / 2; }
+            applyView();
+          });
+        }
+      }
+      function closeDetail() {
+        if (!panelOpen) return;
+        if (isBottomPanel()) { view.ty += detailPanel.offsetHeight / 2; }
+        else { view.tx += detailPanel.offsetWidth / 2; }
+        applyView();
+        panelOpen = false;
+        selectedId = null;
+        selectedCluster = null;
+        document.body.classList.remove("detail-open");
+        detailPanel.classList.remove("open");
+        detailPanel.setAttribute("aria-hidden", "true");
+        detailContent.innerHTML = ""; /* iframeを止める */
+        renderPins();
+      }
+      function openCluster(c) {
+        selectedCluster = c;
+        selectedId = null;
+        var html = '<div class="cluster-list"><p>同じ立ち位置の小技 ' + c.items.length + '件 — 見たい小技を選んでください</p>';
         c.items.forEach(function (l) {
-          html += '<button type="button" class="item" data-open="' + l.id + '">'
+          html += '<button type="button" class="cluster-item" data-open="' + l.id + '">'
             + '<span class="dot" style="background:var(--' + l.ability + ')"></span>'
             + "<span>" + l.title + "<br><small>" + l.bounce + "バウンス / " + l.charge + "チャージ</small></span>"
             + (learned[l.id] ? '<span class="done">✓</span>' : "") + "</button>";
         });
-        clusterPop.innerHTML = html;
-        clusterPop.classList.add("open");
-        var r = anchor.getBoundingClientRect();
-        var w = 280;
-        var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
-        var y = r.bottom + 10;
-        if (y + clusterPop.offsetHeight > window.innerHeight - 8) y = r.top - clusterPop.offsetHeight - 10;
-        clusterPop.style.left = x + "px";
-        clusterPop.style.top = y + "px";
-        clusterPop.querySelectorAll("[data-open]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            clusterPop.classList.remove("open");
-            openModal(b.getAttribute("data-open"));
-          });
+        html += "</div>";
+        detailContent.innerHTML = html;
+        detailContent.scrollTop = 0;
+        showPanel();
+        renderPins();
+        detailContent.querySelectorAll("[data-open]").forEach(function (b) {
+          b.addEventListener("click", function () { openDetail(b.getAttribute("data-open"), true); });
         });
       }
-      document.addEventListener("click", function (ev) {
-        if (!clusterPop.contains(ev.target)) clusterPop.classList.remove("open");
-      });
-
-      /* ---------- modal ---------- */
-      function openModal(id) {
+      function openDetail(id, fromCluster) {
         var l = byId(id);
         if (!l) return;
+        if (!fromCluster) selectedCluster = null;
+        selectedId = id;
         var html = "";
         if (l.video) {
           html += '<div class="video"><button type="button" class="video-facade" data-play="' + l.video + '" aria-label="動画を再生する">'
@@ -712,7 +758,9 @@
           html += '<div class="no-video"><div>この小技の動画は元記事でも準備中です。<br>立ち位置と狙い方は下のメモで確認できます。<br>'
             + '<a href="' + NOTE_URL + '" target="_blank" rel="noopener">元記事（note）でスクショを見る</a></div></div>';
         }
-        html += '<div class="m-body"><h2 id="modalTitle">' + l.title + '</h2><div class="meta">' + metaTags(l) + "</div>"
+        html += '<div class="m-body">'
+          + (selectedCluster ? '<button type="button" class="back-btn" id="backToCluster">← 同じ立ち位置の小技一覧へ</button>' : "")
+          + '<h2 id="detailTitle">' + l.title + '</h2><div class="meta">' + metaTags(l) + "</div>"
           + '<dl class="spec">'
           + "<dt>立ち位置</dt><dd>" + l.standNote + "</dd>"
           + "<dt>狙い方</dt><dd>" + l.aimNote + "</dd>"
@@ -726,8 +774,9 @@
           + (l.video ? '<span class="video-note">再生できないときは「YouTubeで開く」から見られます</span>' : "")
           + '<a href="' + NOTE_URL + '" target="_blank" rel="noopener">出典：さけ「ソーヴァ × ヘイヴン 定点まとめ」</a>'
           + "</div></div>";
-        modalContent.innerHTML = html;
-        var playBtn = modalContent.querySelector("[data-play]");
+        detailContent.innerHTML = html;
+        detailContent.scrollTop = 0;
+        var playBtn = detailContent.querySelector("[data-play]");
         if (playBtn) {
           playBtn.addEventListener("click", function () {
             var vid = playBtn.getAttribute("data-play");
@@ -735,18 +784,15 @@
               + '?autoplay=1&rel=0&playsinline=1" title="' + l.title + '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
           });
         }
-        modalBack.classList.add("open");
-        wireLearnButtons(modalContent);
-        document.getElementById("modalClose").focus();
+        var backBtn = detailContent.querySelector("#backToCluster");
+        if (backBtn && selectedCluster) backBtn.addEventListener("click", function () { openCluster(selectedCluster); });
+        showPanel();
+        wireLearnButtons(detailContent);
+        renderPins();
       }
-      function closeModal() {
-        modalBack.classList.remove("open");
-        modalContent.innerHTML = ""; /* iframeを止める */
-      }
-      document.getElementById("modalClose").addEventListener("click", closeModal);
-      modalBack.addEventListener("click", function (ev) { if (ev.target === modalBack) closeModal(); });
+      document.getElementById("panelClose").addEventListener("click", closeDetail);
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape") { closeModal(); clusterPop.classList.remove("open"); hidePreview(); }
+        if (ev.key === "Escape") { closeDetail(); hidePreview(); }
       });
 
       /* ---------- learned toggle ---------- */
@@ -800,7 +846,9 @@
         document.getElementById("scopeLabel").textContent = m.en + " × " + a.en;
         /* アビリティの絞り込みチップはソーヴァ用（リコン／ショック）だけ今はある */
         document.getElementById("abilityChips").style.display = current.agent === "sova" ? "contents" : "none";
-        hidePreview(); clusterPop.classList.remove("open");
+        hidePreview();
+        /* マップ／キャラが変わったら詳細パネルは閉じる（ずれた寄せ位置をリセットしてから再配置） */
+        if (panelOpen) { panelOpen = false; selectedId = null; selectedCluster = null; document.body.classList.remove("detail-open"); detailPanel.classList.remove("open"); detailPanel.setAttribute("aria-hidden", "true"); detailContent.innerHTML = ""; }
         renderPins();
         resetView();
       }
@@ -830,6 +878,7 @@
         view.base = Math.max(260, Math.min(w, h - topH - 8));
         world.style.width = view.base + "px";
         world.style.height = view.base + "px";
+        syncPanelTop();
         applyView();
       }
       function applyView() {
@@ -837,8 +886,15 @@
       }
       function resetView() {
         view.scale = 1;
-        view.tx = (stage.clientWidth - view.base) / 2;
-        view.ty = document.getElementById("topbar").offsetHeight + Math.max(0, (stage.clientHeight - document.getElementById("topbar").offsetHeight - view.base) / 2);
+        var availW = stage.clientWidth, availH = stage.clientHeight - document.getElementById("topbar").offsetHeight;
+        var offX = 0, offY = 0;
+        if (panelOpen) {
+          if (isBottomPanel()) { availH -= detailPanel.offsetHeight; offY = 0; }
+          else { availW -= detailPanel.offsetWidth; }
+        }
+        view.tx = offX + (availW - view.base) / 2;
+        view.ty = document.getElementById("topbar").offsetHeight + Math.max(0, (availH - view.base) / 2) + offY;
+        if (panelOpen && isBottomPanel()) view.ty = document.getElementById("topbar").offsetHeight + Math.max(0, (availH - view.base) / 2);
         applyView();
         rotateTo(sideRot());
       }
@@ -854,7 +910,7 @@
       }
       stage.addEventListener("wheel", function (ev) {
         ev.preventDefault();
-        hidePreview(); clusterPop.classList.remove("open");
+        hidePreview();
         zoomAt(ev.clientX, ev.clientY, ev.deltaY < 0 ? 1.15 : 1 / 1.15);
       }, { passive: false });
       document.getElementById("zoomIn").addEventListener("click", function () {
@@ -864,10 +920,10 @@
         zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, 1 / 1.3);
       });
       document.getElementById("rotCw").addEventListener("click", function () {
-        hidePreview(); clusterPop.classList.remove("open"); rotateBy(90);
+        hidePreview(); rotateBy(90);
       });
       document.getElementById("rotCcw").addEventListener("click", function () {
-        hidePreview(); clusterPop.classList.remove("open"); rotateBy(-90);
+        hidePreview(); rotateBy(-90);
       });
 
       var pointers = new Map();
@@ -883,7 +939,7 @@
           rotateDrag = { id: ev.pointerId, cx: cx, cy: cy, last: Math.atan2(ev.clientY - cy, ev.clientX - cx) };
           stage.setPointerCapture(ev.pointerId);
           stage.classList.add("free-rot");
-          hidePreview(); clusterPop.classList.remove("open");
+          hidePreview();
           ev.preventDefault();
           return;
         }
@@ -922,7 +978,7 @@
           pinchDist = nd;
           dragMoved = true;
         }
-        if (dragMoved) { hidePreview(); clusterPop.classList.remove("open"); }
+        if (dragMoved) { hidePreview(); }
       });
       function endPointer(ev) {
         if (rotateDrag && ev.pointerId === rotateDrag.id) {
