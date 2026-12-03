@@ -375,8 +375,12 @@
       "use strict";
       var NOTE_URL = "https://note.com/tender_auklet638/n/nff2c92f52a66";
 
-      /* 実データ：さけ「ソーヴァ × ヘイヴン 定点まとめ」(note) の12件。
-         x/y はマップ画像に対する立ち位置（%）。着弾先はタイトルとメモで示す。 */
+      /* 実データ：ヘイヴン＝さけ「ソーヴァ × ヘイヴン 定点まとめ」(note) 12件、
+         アビス＝さけ「ソーヴァ × アビス 定点まとめ」(note) ほか、サンセット＝GameWith 定点まとめ、
+         バインド／ロータス／カロード／サミット＝VALORANT LINEUP ARCHIVE 経由で確認した
+         ProLineups / Lightios / 京VALO / SHUKRA 等の単体・ショート・まとめ動画。
+         x/y はマップ画像に対する立ち位置（%）。ヘイヴン／アビス／サンセット以外はピンは目安位置で、
+         正確な立ち位置は各動画で確認する。着弾先はタイトルとメモで示す。 */
       var LINEUPS = [
         { id: "a-long-recon-1", side: "atk", ability: "recon",
           title: "Aロング → Aサイト リコン", stand: "Aロング", land: "Aサイト",
@@ -461,14 +465,320 @@
           standNote: "Aサイトに立つ",
           aimNote: "屋根の角に、チャージ枠の下の中央を合わせる",
           memo: "Cサイト手前はすべて映る。",
-          video: "d_2NjihjsKM" }
+          video: "d_2NjihjsKM" },
+
+        /* ===== アビス × ソーヴァ：さけ「ソーヴァ × アビス 定点まとめ」(note) の個別クリップ ===== */
+        { id: "abyss-atk-a-site-recon", map: "abyss", side: "atk", ability: "recon",
+          title: "Aメイン → Aサイト リコン", stand: "Aメイン", land: "Aサイト",
+          x: 57, y: 22, bounce: 1, charge: 3, action: null,
+          standNote: "Aメイン側の立ち位置（ピンは目安）",
+          aimNote: "斜めの線と箱の端の交点にクロスヘアを合わせる",
+          memo: "オブジェクト裏と角が映る。出典：さけ「ソーヴァ × アビス 定点まとめ」",
+          video: "jyGNy29qOwE", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-def-a-main-recon", map: "abyss", side: "def", ability: "recon",
+          title: "Aサイト → Aメイン リコン", stand: "Aサイト", land: "Aメイン",
+          x: 42, y: 14, bounce: 1, charge: 3, action: null,
+          standNote: "Aサイト内に立つ",
+          aimNote: "電気の何かの上の小さい箱に、チャージ枠の左から2本目の線を合わせる",
+          memo: "ロビーの角とオブジェクト裏以外は映る。",
+          video: "tjBT_w3IFSg", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-def-b-to-a-recon", map: "abyss", side: "def", ability: "recon",
+          title: "Bサイト → Aサイト リコン", stand: "Bサイト", land: "Aサイト",
+          x: 39, y: 86, bounce: 1, charge: 3, action: null,
+          standNote: "Bサイト側に立つ",
+          aimNote: "茶色の横線と縦線の交点に、チャージ枠下の右のひし形の左角を合わせる（正確に）",
+          memo: "上手く入れば設置中の敵も映る。",
+          video: "g-iz_CJHRxU", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-def-a-wire-shock", map: "abyss", side: "def", ability: "shock",
+          title: "Aサイト → Aロビー裏見 ショックボルト（ワイヤー破壊）", stand: "Aサイト", land: "Aロビー裏見",
+          x: 47, y: 18, bounce: 1, charge: 2, action: null,
+          standNote: "Aサイト内に立つ",
+          aimNote: "モーツァルトのカツラみたいなやつの毛先に、ドローン下の枠の左を合わせる",
+          memo: "裏見ワイヤーをだいたい壊せる。",
+          video: "Zg0AHSBiQO8", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-def-bheaven-bmain-recon", map: "abyss", side: "def", ability: "recon",
+          title: "Bヘブン → Bメイン リコン", stand: "Bヘブン", land: "Bメイン",
+          x: 30, y: 78, bounce: 1, charge: 1, action: null,
+          standNote: "Bヘブンに立つ",
+          aimNote: "電気のやつの黄色い線の始まりに、体力表示の右の枝毛を合わせる",
+          memo: "ネストも映る。",
+          video: "he2KHLKf1nU", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-def-mid-bmain-recon", map: "abyss", side: "def", ability: "recon",
+          title: "ミッド → Bメイン リコン", stand: "ミッド", land: "Bメイン",
+          x: 52, y: 52, bounce: 2, charge: 3, action: null,
+          standNote: "ミッドに立つ",
+          aimNote: "箱に書いてある3本の爪みたいなやつの一番下の爪先に、チャージ枠の右下を合わせる",
+          memo: "ネストは少しだけ映る。",
+          video: "kDikBtc7d4s", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-def-ct-bsite-recon", map: "abyss", side: "def", ability: "recon",
+          title: "CT → Bサイト リコン", stand: "CT", land: "Bサイト",
+          x: 27, y: 64, bounce: 0, charge: 2, action: "ジャンプ撃ち",
+          standNote: "CT側に立つ",
+          aimNote: "壁の影の角に、体力表示の下の線の端を合わせる（ジャンプ撃ち）",
+          memo: "Bサイトのリテイク用リコン。",
+          video: "g57pt6yPphs", src: "https://note.com/tender_auklet638/n/nca40c861993f", srcLabel: "出典：さけ「ソーヴァ × アビス 定点まとめ」" },
+        { id: "abyss-atk-a-postplant-shock", map: "abyss", side: "atk", ability: "shock",
+          title: "Aデフォルト 設置後ショックボルト", stand: "Aメイン後方", land: "Aサイト デフォルト",
+          x: 62, y: 30, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "設置後に解除を阻止するショックボルト。動画：ItsDANYGEN（単体定点クリップ）",
+          video: "ZKb62MtPQiM", src: "https://lineup-archive.vercel.app/sova/abyss", srcLabel: "出典：VALORANT LINEUP ARCHIVE（アビス）" },
+
+        /* ===== サンセット × ソーヴァ：GameWith「サンセットのソーヴァ定点まとめ」の個別クリップ ===== */
+        { id: "sunset-atk-amain-elbow-recon", map: "sunset", side: "atk", ability: "recon",
+          title: "Aメイン → Aエルボー リコン", stand: "Aメイン", land: "Aエルボー",
+          x: 84, y: 58, bounce: 0, charge: 3, action: null,
+          standNote: "Aメインに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "ラウンド開始時にAエルボーの詰めを索敵できる。エルボーの窪みの奥は映らない。",
+          video: "QjbGDpB3FBQ", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-atk-elbow-asite-recon", map: "sunset", side: "atk", ability: "recon",
+          title: "Aエルボー → Aサイト リコン", stand: "Aエルボー", land: "Aサイト",
+          x: 66, y: 47, bounce: 1, charge: 3, action: null,
+          standNote: "Aエルボーに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "エントリー時にAサイト内を索敵できる。黒コン裏まで映る。",
+          video: "HZxFBegeglk", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-atk-amain-asite-recon", map: "sunset", side: "atk", ability: "recon",
+          title: "Aメイン → Aサイト リコン", stand: "Aメイン", land: "Aサイト",
+          x: 88, y: 50, bounce: 1, charge: 3, action: null,
+          standNote: "Aメインに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "エントリー時にAサイト内を索敵できる。A路地側まで映るが黒コン裏は映らない。",
+          video: "0t71jHtmv5E", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-atk-bmain-front-recon", map: "sunset", side: "atk", ability: "recon",
+          title: "Bメイン → Bサイト手前 リコン", stand: "Bメイン", land: "Bサイト手前",
+          x: 33, y: 74, bounce: 1, charge: 3, action: null,
+          standNote: "Bメインに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "エントリー時にBサイト手前を索敵できる。木の上部に刺すため壊されにくい。",
+          video: "hH9Wknte3NE", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-atk-bmain-back-recon", map: "sunset", side: "atk", ability: "recon",
+          title: "Bメイン → Bサイト奥 リコン", stand: "Bメイン", land: "Bサイト奥",
+          x: 38, y: 68, bounce: 1, charge: 3, action: null,
+          standNote: "Bメインに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認（難しめ）",
+          memo: "エントリー時にBサイト奥を索敵できる。カスタムで練習推奨。",
+          video: "ZmIvXKfQ2MI", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-atk-blobby-wire-shock", map: "sunset", side: "atk", ability: "shock",
+          title: "Bロビー → Bサイト ショックボルト（ワイヤー破壊）", stand: "Bロビー", land: "Bサイト",
+          x: 24, y: 80, bounce: 2, charge: 1, action: null,
+          standNote: "Bロビーに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "Bサイト内のワイヤーを破壊できる。開幕に毎回使うと対策されるのでタイミングを変える。",
+          video: "cv7RqXE0GPM", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-atk-bmain-defuse-shock", map: "sunset", side: "atk", ability: "shock",
+          title: "Bメイン → Bサイト ショックボルト（解除阻止）", stand: "Bメイン", land: "Bサイト 定番設置",
+          x: 36, y: 82, bounce: 1, charge: 3, action: null,
+          standNote: "Bメインに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "定番位置に設置した際、Bメインから解除を妨害できる。ピークされやすい位置なので注意。",
+          video: "Sk6SyjdkyRI", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-def-alink-alobby-recon", map: "sunset", side: "def", ability: "recon",
+          title: "Aリンク → Aロビー 開幕リコン", stand: "Aリンク", land: "Aロビー",
+          x: 60, y: 29, bounce: 0, charge: 3, action: null,
+          standNote: "Aリンク側に立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "ラウンド開始時にAロビーを索敵できる開幕リコン。",
+          video: "bZBh_AIGSoo", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-def-market-bmain-recon", map: "sunset", side: "def", ability: "recon",
+          title: "Bマーケット → Bメイン 開幕リコン", stand: "Bマーケット", land: "Bメイン",
+          x: 23, y: 53, bounce: 1, charge: 3, action: null,
+          standNote: "Bマーケットに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "ラウンド開始時にBメインと中央ボトムを索敵できる開幕リコン。",
+          video: "R-10vKWETUo", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-def-alink-wire-shock", map: "sunset", side: "def", ability: "shock",
+          title: "Aリンク → Aメイン ショックボルト（ワイヤー破壊）", stand: "Aリンク", land: "Aメイン",
+          x: 56, y: 34, bounce: 0, charge: 1, action: null,
+          standNote: "Aリンクに立つ（ピンは目安）",
+          aimNote: "クロスヘア位置は動画と出典記事の画像で確認",
+          memo: "Aメインのワイヤーを破壊できる。",
+          video: "Ke5B_TcpocU", src: "https://gamewith.jp/valorant/article/show/468130", srcLabel: "出典：GameWith「サンセットのソーヴァ定点まとめ」" },
+        { id: "sunset-def-bsite-bmain-recon-short", map: "sunset", side: "def", ability: "recon",
+          title: "Bサイト → Bメイン リコン（T1 Munchkin使用）", stand: "Bサイト", land: "Bメイン",
+          x: 16, y: 36, bounce: null, charge: null, action: null, kind: "short",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "開幕のBメインピークも映る最強リコンとして紹介されたショート動画（Okeisyon）。",
+          video: "f7NaQG3k-i0", src: "https://lineup-archive.vercel.app/sova/sunset", srcLabel: "出典：VALORANT LINEUP ARCHIVE（サンセット）" },
+
+        /* ===== バインド × ソーヴァ：ProLineups / Lightios の単体定点クリップ＋日本語まとめ ===== */
+        { id: "bind-def-asite-amain-recon", map: "bind", side: "def", ability: "recon",
+          title: "Aサイト → Aメイン リコン", stand: "Aサイト", land: "Aメイン",
+          x: 29, y: 30, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aメインの情報を取るリコン。動画：ProLineups（単体定点クリップ）",
+          video: "lvpbg2YShI4", src: "https://lineup-archive.vercel.app/sova/bind", srcLabel: "出典：VALORANT LINEUP ARCHIVE（バインド）" },
+        { id: "bind-def-asite-alobby-recon", map: "bind", side: "def", ability: "recon",
+          title: "Aサイト → Aロビー リコン", stand: "Aサイト（ヘブン寄り）", land: "Aロビー",
+          x: 35, y: 24, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aロビーの詰めを確認するリコン。動画：ProLineups（単体定点クリップ）",
+          video: "GFViAwbNcQQ", src: "https://lineup-archive.vercel.app/sova/bind", srcLabel: "出典：VALORANT LINEUP ARCHIVE（バインド）" },
+        { id: "bind-atk-alobby-recon", map: "bind", side: "atk", ability: "recon",
+          title: "Aロビー発 ラインナップ", stand: "Aロビー", land: "Aサイト方面",
+          x: 26, y: 56, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aロビーから撃つ定点ガイド。動画：Lightios（単体定点クリップ）",
+          video: "7M0soflneZ8", src: "https://lineup-archive.vercel.app/sova/bind", srcLabel: "出典：VALORANT LINEUP ARCHIVE（バインド）" },
+        { id: "bind-atk-bdefault-recon", map: "bind", side: "atk", ability: "recon",
+          title: "Bロング → Bサイト デフォルト リコン", stand: "Bロング", land: "Bサイト デフォルト",
+          x: 77, y: 57, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Bサイトのデフォルト付近を映すリコン。動画：ProLineups（単体定点クリップ）",
+          video: "zyoe4wiWvWc", src: "https://lineup-archive.vercel.app/sova/bind", srcLabel: "出典：VALORANT LINEUP ARCHIVE（バインド）" },
+        { id: "bind-shock-trap", map: "bind", side: "atk", ability: "shock",
+          title: "トラップ破壊 ショックボルト", stand: "Bショート付近", land: "トラップ設置位置",
+          x: 62, y: 43, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "チェンバーのトラップを破壊するショックボルト。動画：ProLineups（単体定点クリップ）",
+          video: "Q53O-ldPgW0", src: "https://lineup-archive.vercel.app/sova/bind", srcLabel: "出典：VALORANT LINEUP ARCHIVE（バインド）" },
+        { id: "bind-guide-sam", map: "bind", side: "atk", ability: "recon",
+          title: "【まとめ】バインド最強リコン＆ショックボルト解説", stand: "Aショート", land: "A／Bサイト",
+          x: 38, y: 41, bounce: null, charge: null, action: null, kind: "guide",
+          standNote: "まとめ動画のため、ピンは代表位置（Aショート）の目安",
+          aimNote: "各定点の狙い方は動画のチャプターで確認",
+          memo: "バインドの主要定点をまとめて解説する日本語ガイド。動画：サムのFPSちゃんねる",
+          video: "eQveF07Gmlc", src: "https://lineup-archive.vercel.app/sova/bind", srcLabel: "出典：VALORANT LINEUP ARCHIVE（バインド）" },
+
+        /* ===== ロータス × ソーヴァ：Lightios / ProLineups の単体クリップ＋日本語まとめ ===== */
+        { id: "lotus-atk-clobby-recon", map: "lotus", side: "atk", ability: "recon",
+          title: "Cロビー発 ラインナップ", stand: "Cロビー", land: "Cサイト方面",
+          x: 27, y: 71, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Cロビーから撃つ定点ガイド。動画：Lightios（単体定点クリップ）",
+          video: "ix7NCn4q214", src: "https://lineup-archive.vercel.app/sova/lotus", srcLabel: "出典：VALORANT LINEUP ARCHIVE（ロータス）" },
+        { id: "lotus-atk-bmain-recon", map: "lotus", side: "atk", ability: "recon",
+          title: "Bメイン発 ラインナップ", stand: "Bメイン", land: "Bサイト方面",
+          x: 58, y: 63, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Bメインから撃つ定点ガイド。動画：Lightios（単体定点クリップ）",
+          video: "UOok4fBak7M", src: "https://lineup-archive.vercel.app/sova/lotus", srcLabel: "出典：VALORANT LINEUP ARCHIVE（ロータス）" },
+        { id: "lotus-atk-fake-a-recon", map: "lotus", side: "atk", ability: "recon",
+          title: "Aロビー → フェイクAラッシュ用 リコン", stand: "Aロビー", land: "Aサイト方面",
+          x: 74, y: 26, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "フェイクAラッシュに合わせるリコン。動画：ProLineups（単体定点クリップ）",
+          video: "S-9-2g_W8kE", src: "https://lineup-archive.vercel.app/sova/lotus", srcLabel: "出典：VALORANT LINEUP ARCHIVE（ロータス）" },
+        { id: "lotus-atk-alink-binfo-recon", map: "lotus", side: "atk", ability: "recon",
+          title: "Aリンク → Bサイト リコン", stand: "Aリンク", land: "Bサイト",
+          x: 34, y: 52, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Bサイトの情報を取るリコン。動画：ProLineups（単体定点クリップ）",
+          video: "VjqcglV62ss", src: "https://lineup-archive.vercel.app/sova/lotus", srcLabel: "出典：VALORANT LINEUP ARCHIVE（ロータス）" },
+        { id: "lotus-atk-vct-amain-recon", map: "lotus", side: "atk", ability: "recon",
+          title: "Aロビー → Aメイン上 リコン（VCT2025使用）", stand: "Aロビー", land: "Aメイン上",
+          x: 80, y: 20, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "VCT2025で実際に使われたリコンを再現した動画。動画：いわた【VCTで使われたアビリティ再現】",
+          video: "VNW3c_-WSuA", src: "https://lineup-archive.vercel.app/sova/lotus", srcLabel: "出典：VALORANT LINEUP ARCHIVE（ロータス）" },
+        { id: "lotus-guide-sam", map: "lotus", side: "atk", ability: "recon",
+          title: "【まとめ】ロータス最強リコン＆ダブルショックダーツ完全解説", stand: "Aルート", land: "A／B／Cサイト",
+          x: 68, y: 34, bounce: null, charge: null, action: null, kind: "guide",
+          standNote: "まとめ動画のため、ピンは代表位置（Aルート）の目安",
+          aimNote: "各定点の狙い方は動画のチャプターで確認",
+          memo: "ロータスの最強リコンとダブルショックダーツを徹底解説する日本語ガイド。動画：サムのFPSちゃんねる",
+          video: "mGxXuY-UvIA", src: "https://lineup-archive.vercel.app/sova/lotus", srcLabel: "出典：VALORANT LINEUP ARCHIVE（ロータス）" },
+
+        /* ===== カロード × ソーヴァ：ProLineups の単体クリップ＋京VALOの日本語ショート ===== */
+        { id: "corrode-atk-amain-recon", map: "corrode", side: "atk", ability: "recon",
+          title: "Aロビー → Aメイン リコン", stand: "Aロビー", land: "Aメイン",
+          x: 70, y: 27, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aメインの情報を取るリコン。動画：ProLineups（単体定点クリップ）",
+          video: "OcDaXynt4Zo", src: "https://lineup-archive.vercel.app/sova/corrode", srcLabel: "出典：VALORANT LINEUP ARCHIVE（カロード）" },
+        { id: "corrode-atk-ayard-recon-short", map: "corrode", side: "atk", ability: "recon",
+          title: "Aメイン → Aヤード 簡単最強リコン", stand: "Aメイン", land: "Aヤード",
+          x: 55, y: 24, bounce: null, charge: null, action: null, kind: "short",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "簡単で強いと紹介されたAヤードリコンの日本語ショート。動画：京VALOチャンネル",
+          video: "sVwdgA-4QN8", src: "https://lineup-archive.vercel.app/sova/corrode", srcLabel: "出典：VALORANT LINEUP ARCHIVE（カロード）" },
+        { id: "corrode-shock-awire-short", map: "corrode", side: "atk", ability: "shock",
+          title: "Aワイヤー切り ショックダーツ", stand: "ミッド／Aリンク寄り", land: "Aサイト ワイヤー",
+          x: 50, y: 38, bounce: null, charge: null, action: null, kind: "short",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aのワイヤーを切るショックダーツの日本語ショート。動画：京VALOチャンネル",
+          video: "8Vz0H9JRMTo", src: "https://lineup-archive.vercel.app/sova/corrode", srcLabel: "出典：VALORANT LINEUP ARCHIVE（カロード）" },
+        { id: "corrode-atk-bsite-recon", map: "corrode", side: "atk", ability: "recon",
+          title: "Bメイン → Bサイト リコン", stand: "Bメイン", land: "Bサイト",
+          x: 64, y: 60, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Bサイトを映すリコン。動画：ProLineups（単体定点クリップ）",
+          video: "X7ToTR64qWE", src: "https://lineup-archive.vercel.app/sova/corrode", srcLabel: "出典：VALORANT LINEUP ARCHIVE（カロード）" },
+        { id: "corrode-atk-bsite-fast-recon", map: "corrode", side: "atk", ability: "recon",
+          title: "Bロビー → Bサイト 高速リコン", stand: "Bロビー", land: "Bサイト",
+          x: 76, y: 66, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "速く刺さるBサイトリコン。動画：ProLineups（単体定点クリップ）",
+          video: "c8EI6ZuZVJI", src: "https://lineup-archive.vercel.app/sova/corrode", srcLabel: "出典：VALORANT LINEUP ARCHIVE（カロード）" },
+        { id: "corrode-shock-bgadget-short", map: "corrode", side: "atk", ability: "shock",
+          title: "Bガジェット破壊 ショックダーツ", stand: "Bエルボー", land: "Bサイト ガジェット",
+          x: 55, y: 68, bounce: null, charge: null, action: null, kind: "short",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Bのガジェットを壊すショックダーツの日本語ショート。動画：京VALOチャンネル",
+          video: "jSKjeyWo1-w", src: "https://lineup-archive.vercel.app/sova/corrode", srcLabel: "出典：VALORANT LINEUP ARCHIVE（カロード）" },
+
+        /* ===== サミット × ソーヴァ：SHUKRA / ProLineups / ItsDANYGEN の単体・ショート系クリップ ===== */
+        { id: "summit-asite-lineups", map: "summit", side: "atk", ability: "recon",
+          title: "Aサイト向け ラインナップ集", stand: "Aメイン", land: "Aサイト",
+          x: 28, y: 22, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aサイト向けの定点をまとめた短尺クリップ。動画：SHUKRA",
+          video: "M6BShLgYk60", src: "https://lineup-archive.vercel.app/sova/summit", srcLabel: "出典：VALORANT LINEUP ARCHIVE（サミット）" },
+        { id: "summit-atk-aorb-shock", map: "summit", side: "atk", ability: "shock",
+          title: "Aオーブ向け ショックダーツ", stand: "Aロビー", land: "Aオーブ",
+          x: 22, y: 38, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Aオーブ付近を狙うショックダーツ。動画：ProLineups（単体定点クリップ）",
+          video: "eEX-aEFAo5I", src: "https://lineup-archive.vercel.app/sova/summit", srcLabel: "出典：VALORANT LINEUP ARCHIVE（サミット）" },
+        { id: "summit-shock-2026", map: "summit", side: "atk", ability: "shock",
+          title: "ショックダーツ ラインナップ集【2026 NEW】", stand: "ミッド", land: "A／Bサイト",
+          x: 48, y: 52, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "まとめ寄りのクリップのため、ピンは代表位置（ミッド）の目安",
+          aimNote: "各定点の狙い方は動画内で確認",
+          memo: "2026年版のショックダーツ定点集。動画：SHUKRA",
+          video: "U-BsCeHEMNA", src: "https://lineup-archive.vercel.app/sova/summit", srcLabel: "出典：VALORANT LINEUP ARCHIVE（サミット）" },
+        { id: "summit-bsite-lineups", map: "summit", side: "atk", ability: "recon",
+          title: "Bサイト向け ラインナップ集", stand: "Bメイン", land: "Bサイト",
+          x: 66, y: 70, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "Bサイト向けの定点をまとめた短尺クリップ。動画：SHUKRA",
+          video: "R-9gk33wTYU", src: "https://lineup-archive.vercel.app/sova/summit", srcLabel: "出典：VALORANT LINEUP ARCHIVE（サミット）" },
+        { id: "summit-atk-bdefault-postplant-shock", map: "summit", side: "atk", ability: "shock",
+          title: "Bデフォルト 設置後ショックダーツ", stand: "Bロビー／リンク", land: "Bサイト デフォルト",
+          x: 74, y: 58, bounce: null, charge: null, action: null, kind: "single",
+          standNote: "立ち位置は動画の冒頭で確認（ピンは目安）",
+          aimNote: "狙い方・バウンス・チャージは動画内で確認",
+          memo: "設置後に解除を阻止するショックダーツ。動画：ItsDANYGEN（単体定点クリップ）",
+          video: "74r9KFR49hw", src: "https://lineup-archive.vercel.app/sova/summit", srcLabel: "出典：VALORANT LINEUP ARCHIVE（サミット）" }
       ];
 
       var ABILITY_LABEL = { recon: "リコンボルト", shock: "ショックボルト" };
       var SIDE_LABEL = { atk: "攻め", def: "守り" };
 
-      /* 既存の12件はすべて ヘイヴン × ソーヴァ */
-      LINEUPS.forEach(function (l) { l.map = "haven"; l.agent = "sova"; });
+      /* ヘイヴンの12件は map 未指定＝ヘイヴン扱い。それ以外は各データの map を使う。全件ソーヴァ */
+      LINEUPS.forEach(function (l) { if (!l.map) l.map = "haven"; l.agent = "sova"; });
 
       /* マップ候補＝現在のコンペティティブ対象プール（V26 Act 6／パッチ13.08時点、2026-12-02確認）。
          valorant-api.com には現アクトのプールを返すAPIがないため、プールはここに固定で持つ。
@@ -663,9 +973,15 @@
       function metaTags(l) {
         var html = '<span class="tag side-' + l.side + '">' + SIDE_LABEL[l.side] + "</span>";
         html += '<span class="tag ability-' + l.ability + '">' + ABILITY_LABEL[l.ability] + "</span>";
-        html += '<span class="tag">' + l.bounce + "バウンス</span>";
-        html += '<span class="tag">' + l.charge + "チャージ</span>";
+        if (l.bounce != null && l.charge != null) {
+          html += '<span class="tag">' + l.bounce + "バウンス</span>";
+          html += '<span class="tag">' + l.charge + "チャージ</span>";
+        } else {
+          html += '<span class="tag">バウンス／チャージは動画で確認</span>';
+        }
         if (l.action) html += '<span class="tag">' + l.action + "</span>";
+        if (l.kind === "short") html += '<span class="tag">ショート動画</span>';
+        if (l.kind === "guide") html += '<span class="tag">まとめ動画</span>';
         if (!l.video) html += '<span class="tag">動画なし</span>';
         return html;
       }
@@ -769,7 +1085,7 @@
         c.items.forEach(function (l) {
           html += '<button type="button" class="cluster-item" data-open="' + l.id + '">'
             + '<span class="dot" style="background:var(--' + l.ability + ')"></span>'
-            + "<span>" + l.title + "<br><small>" + l.bounce + "バウンス / " + l.charge + "チャージ</small></span>"
+            + "<span>" + l.title + "<br><small>" + (l.bounce != null && l.charge != null ? l.bounce + "バウンス / " + l.charge + "チャージ" : "バウンス／チャージは動画で確認") + "</small></span>"
             + (learned[l.id] ? '<span class="done">✓</span>' : "") + "</button>";
         });
         html += "</div>";
@@ -793,7 +1109,7 @@
             + '<span class="play-badge" aria-hidden="true">▶</span></button></div>';
         } else {
           html += '<div class="no-video"><div>この小技の動画は元記事でも準備中です。<br>立ち位置と狙い方は下のメモで確認できます。<br>'
-            + '<a href="' + NOTE_URL + '" target="_blank" rel="noopener">元記事（note）でスクショを見る</a></div></div>';
+            + '<a href="' + (l.src || NOTE_URL) + '" target="_blank" rel="noopener">元記事でスクショを見る</a></div></div>';
         }
         html += '<div class="m-body">'
           + (selectedCluster ? '<button type="button" class="back-btn" id="backToCluster">← 同じ立ち位置の小技一覧へ</button>' : "")
@@ -801,15 +1117,15 @@
           + '<dl class="spec">'
           + "<dt>立ち位置</dt><dd>" + l.standNote + "</dd>"
           + "<dt>狙い方</dt><dd>" + l.aimNote + "</dd>"
-          + "<dt>バウンス</dt><dd>" + l.bounce + "</dd>"
-          + "<dt>チャージ</dt><dd>" + l.charge + "</dd>"
+          + "<dt>バウンス</dt><dd>" + (l.bounce != null ? l.bounce : "動画内で確認") + "</dd>"
+          + "<dt>チャージ</dt><dd>" + (l.charge != null ? l.charge : "動画内で確認") + "</dd>"
           + (l.action ? "<dt>動作</dt><dd>" + l.action + "</dd>" : "")
           + "<dt>メモ</dt><dd>" + l.memo + "</dd></dl>"
           + '<div class="m-actions">' + learnBtnHTML(l) + "</div>"
           + '<div class="links">'
           + (l.video ? '<a href="https://www.youtube.com/watch?v=' + l.video + '" target="_blank" rel="noopener">YouTubeで開く</a>' : "")
           + (l.video ? '<span class="video-note">再生できないときは「YouTubeで開く」から見られます</span>' : "")
-          + '<a href="' + NOTE_URL + '" target="_blank" rel="noopener">出典：さけ「ソーヴァ × ヘイヴン 定点まとめ」</a>'
+          + '<a href="' + (l.src || NOTE_URL) + '" target="_blank" rel="noopener">' + (l.srcLabel || "出典：さけ「ソーヴァ × ヘイヴン 定点まとめ」") + "</a>"
           + "</div></div>";
         detailContent.innerHTML = html;
         detailContent.scrollTop = 0;
