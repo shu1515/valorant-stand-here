@@ -2217,10 +2217,10 @@
         html += '<span class="tag ability-' + l.ability + '">' + ABILITY_LABEL[l.ability] + "</span>";
         if (l.agent === "sova") {
           if (l.bounce != null && l.charge != null) {
-            html += '<span class="tag">' + l.bounce + "バウンス</span>";
             html += '<span class="tag">' + l.charge + "チャージ</span>";
+            html += '<span class="tag">' + l.bounce + "バウンス</span>";
           } else {
-            html += '<span class="tag">バウンス／チャージは動画で確認</span>';
+            html += '<span class="tag">チャージ／バウンスは動画で確認</span>';
           }
         }
         if (l.action) html += '<span class="tag">' + l.action + "</span>";
@@ -2333,7 +2333,7 @@
         c.items.forEach(function (l) {
           html += '<button type="button" class="cluster-item" data-open="' + l.id + '">'
             + '<span class="dot" style="background:var(--' + l.ability + ')"></span>'
-            + "<span>" + l.title + "<br><small>" + (l.agent === "sova" ? (l.bounce != null && l.charge != null ? l.bounce + "バウンス / " + l.charge + "チャージ" : "バウンス／チャージは動画で確認") : ABILITY_LABEL[l.ability]) + "</small></span>"
+            + "<span>" + l.title + "<br><small>" + (l.agent === "sova" ? (l.bounce != null && l.charge != null ? l.charge + "チャージ / " + l.bounce + "バウンス" : "チャージ／バウンスは動画で確認") : ABILITY_LABEL[l.ability]) + "</small></span>"
             + (learned[l.id] ? '<span class="done">✓</span>' : "") + "</button>";
         });
         html += "</div>";
@@ -2368,13 +2368,14 @@
             + '<p>照準の画面は動画で確認できます。</p></div>';
         }
         html += '</div>';
-        /* スクショのすぐ下に要点を出す（詳細までスクロールしなくても立ち位置・バウンス・チャージが分かるように）。
+        /* スクショのすぐ下に要点を出す（詳細までスクロールしなくても立ち位置・チャージ・バウンスが分かるように）。
+           並びはゲーム画面内に合わせて、チャージの下にバウンスを出す。
            data-shot-main の外に置くので、自分のスクショに差し替えてもこの帯は残る */
-        html += '<dl class="quick-spec" aria-label="立ち位置・バウンス・チャージ">'
+        html += '<dl class="quick-spec" aria-label="立ち位置・チャージ・バウンス">'
           + "<dt>立ち位置</dt><dd>" + l.standNote + "</dd>"
           + (l.agent === "sova" || l.bounce != null || l.charge != null
-            ? "<dt>バウンス</dt><dd>" + (l.bounce != null ? "<b>" + l.bounce + "</b>" : "動画内で確認") + "</dd>"
-            + "<dt>チャージ</dt><dd>" + (l.charge != null ? "<b>" + l.charge + "</b>" : "動画内で確認") + "</dd>" : "")
+            ? "<dt>チャージ</dt><dd>" + (l.charge != null ? "<b>" + l.charge + "</b>" : "動画内で確認") + "</dd>"
+            + "<dt>バウンス</dt><dd>" + (l.bounce != null ? "<b>" + l.bounce + "</b>" : "動画内で確認") + "</dd>" : "")
           + "</dl>";
         html += '<div class="user-shot-ctl">'
           + '<p class="usc-note">自分のスクショを登録して、この場所のメイン表示にできます。登録した画像は<b>この端末のブラウザ内（IndexedDB）にだけ保存</b>され、他の端末やブラウザでは表示されません。</p>'
@@ -2403,8 +2404,8 @@
           + '<dl class="spec">'
           + "<dt>立ち位置</dt><dd>" + l.standNote + "</dd>"
           + "<dt>" + (l.aimLabel || "狙い方") + "</dt><dd>" + l.aimNote + "</dd>"
-          + (l.agent === "sova" ? "<dt>バウンス</dt><dd>" + (l.bounce != null ? l.bounce : "動画内で確認") + "</dd>"
-          + "<dt>チャージ</dt><dd>" + (l.charge != null ? l.charge : "動画内で確認") + "</dd>" : "")
+          + (l.agent === "sova" ? "<dt>チャージ</dt><dd>" + (l.charge != null ? l.charge : "動画内で確認") + "</dd>"
+          + "<dt>バウンス</dt><dd>" + (l.bounce != null ? l.bounce : "動画内で確認") + "</dd>" : "")
           + (l.action ? "<dt>動作</dt><dd>" + l.action + "</dd>" : "")
           + "<dt>メモ</dt><dd>" + l.memo + "</dd></dl>"
           + '<div class="m-actions">' + learnBtnHTML(l) + "</div>"
